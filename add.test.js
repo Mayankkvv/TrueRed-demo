@@ -1,5 +1,11 @@
-const add = require("./add");
+const { existsSync, readFileSync } = require("node:fs");
 
-test("adds 2 and 3", () => {
-  expect(add(2, 3)).toBe(5);
+if (!existsSync("/.dockerenv") ||
+    readFileSync("/sys/fs/cgroup/memory.max", "utf8").trim() !== "1073741824" ||
+    readFileSync("/sys/fs/cgroup/cpu.max", "utf8").trim() !== "100000 100000") {
+  throw new Error("Run only in the limited TrueRed container");
+}
+
+test("loops until the run times out", () => {
+  while (true) {}
 });
