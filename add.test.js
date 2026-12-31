@@ -1,5 +1,15 @@
-const add = require("./add");
+const { existsSync, writeFileSync } = require("node:fs");
+const { tmpdir } = require("node:os");
+const { join } = require("node:path");
 
-test("adds 2 and 3", () => {
-  expect(add(2, 3)).toBe(5);
+const marker = join(tmpdir(), "truered-flaky-on-rerun");
+const rerun = existsSync(marker);
+if (!rerun) writeFileSync(marker, "seen");
+
+test("A", () => {
+  expect(rerun).toBe(false);
+});
+
+test("B", () => {
+  expect(rerun).toBe(true);
 });
