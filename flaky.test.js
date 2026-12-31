@@ -8,3 +8,7 @@ test("passes after the first attempt", () => {
   if (!seen) writeFileSync(marker, "seen");
   expect(seen).toBe(true);
 });
+
+test("always fails", () => {
+  expect(2 + 2).toBe(5);
+});
